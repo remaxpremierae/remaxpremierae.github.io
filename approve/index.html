@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>REMAX Premier posts</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>:root{color-scheme:light}html,body{margin:0;height:100%;background:#f7f5ee}iframe{display:block;border:0;width:100%;height:100vh;height:100dvh}p{font:20px/1.5 system-ui,sans-serif;color:#000e35;max-width:440px;margin:0 auto;padding:14vh 20px}</style></head><body>
+<script>{
+/* The email button opens this page. Google breaks its own links for people signed in to several accounts, so its page is shown here without any Google sign-in. The private key stays after the #, so it is never sent to this website. */
+const APP='https://script.google.com/macros/s/AKfycbypPXdFZuIA7L3EUzaBOcaDHLWDgCwbtFzvyj8rXlVu1Tz8FDWeMOIuqS_QFb5dJYaw/exec';
+const show=()=>{const k=(location.hash.match(/^#k=([0-9a-f]{64})$/)||[])[1];document.querySelectorAll('iframe,p').forEach(n=>n.remove());
+if(!k){const p=document.createElement('p');p.textContent='Please open this page with the button in your email.';document.body.append(p);return}
+const f=document.createElement('iframe');f.credentialless=true;f.title='Your posts';f.allow='autoplay; fullscreen';f.src=APP+'?k='+k;document.body.append(f)};
+addEventListener('hashchange',show);show();
+}</script></body></html>
