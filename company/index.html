@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>REMAX Premier January posts</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000a26);--ink:light-dark(#000e35,#fff);--soft:light-dark(#4b5570,#b7c4e0);--card:light-dark(#f7f5ee,#0c1c47);--act:light-dark(#0043ff,#a3d4f2);--on:light-dark(#fff,#000e35);--red:#ff1200}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Montserrat,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:left}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding-inline:16px}
+header{background:#0043ff;color:#fff;padding:28px 0 0}
+h1{font-size:clamp(32px,6vw,52px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:0}
+header p{margin:10px 0 20px;max-width:60ch}
+nav{display:flex;gap:6px}
+.sw{margin:0 0 16px}.sw a{color:#fff;font-weight:700;text-underline-offset:4px;display:inline-block;padding:8px 0}
+nav a{color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;min-height:48px;border-radius:12px 12px 0 0}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+.f{display:flex;flex-wrap:wrap;gap:8px;padding-block:20px}
+.f button{min-height:44px;padding:0 16px;border-radius:22px;background:var(--card);font-weight:700;font-size:15px}
+.f button[aria-pressed=true]{background:var(--act);color:var(--on)}
+#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px 10px;padding-bottom:56px}
+.dow{font-weight:700;font-size:14px;color:var(--soft)}
+.day h2{font-size:17px;margin:0 0 6px;font-weight:800}.day h2 span{display:none}
+.two{display:grid;gap:8px}
+.p{display:block;width:100%;position:relative}
+.th{display:block;width:100%;aspect-ratio:4/5;border-radius:8px;background:var(--card) var(--thumbs)}
+.p b{display:block;font-size:13px;font-weight:700;margin-top:4px}.p i{font-style:normal;display:block;font-size:13px;line-height:1.3;color:var(--soft)}
+.p:hover .th{filter:brightness(1.08)}
+#pro{padding-bottom:56px;max-width:760px}
+.me{display:flex;gap:18px;align-items:center;padding:8px 0 22px}
+.me span{flex:none;width:84px;height:84px;border-radius:50%;background:#ff1200;color:#fff;display:grid;place-items:center;font-size:30px;font-weight:800}
+.me h2{margin:0;font-size:22px;font-weight:800}.me p{margin:2px 0 0;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.grid .th{border-radius:0}.grid b,.grid i{display:none}
+.grid .p::after{content:attr(data-f);position:absolute;right:6px;top:6px;background:#000e35;color:#fff;font-size:13px;font-weight:700;padding:1px 8px;border-radius:10px}
+dialog{border:0;padding:0;width:min(940px,100%);max-width:100%;max-height:100dvh;background:var(--bg);color:var(--ink);border-radius:16px;overflow:auto}
+dialog::backdrop{background:rgba(0,14,53,.8)}
+.in{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr)}
+.see{position:relative;background:#000e35;align-self:start}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip div{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/5}
+video{display:block;width:100%;height:min(782px,86dvh);background:#000e35}
+.ar{position:absolute;top:calc(50% - 24px);width:48px;height:48px;border-radius:50%;background:#fff;color:#000e35;display:grid;place-items:center}
+.ar svg{width:22px}.ar.l{left:10px}.ar.r{right:10px}.ar:disabled{visibility:hidden}
+.n{position:absolute;right:12px;top:12px;background:#000e35;color:#fff;font-weight:700;font-size:14px;border-radius:14px;padding:3px 11px}
+.tx{padding:24px;display:flex;flex-direction:column;gap:14px}
+.tx h2{margin:0;font-size:22px;line-height:1.2;font-weight:800}.cap{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.note{background:#ff1200;background:light-dark(#aa1120,#aa1120);color:#fff;padding:14px 16px;border-radius:10px;font-size:15px;margin:0}
+.src{font-size:14px;margin:0;color:var(--soft)}.src a{color:var(--act);display:inline-block;padding-block:4px}
+.go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto}
+.go button,.main{min-height:48px;border-radius:10px;font-weight:700;text-align:center;background:var(--card)}
+.main{background:var(--act);color:var(--on)}
+[hidden]{display:none!important}
+@media(max-width:760px){
+#cal{display:block}.dow,.gap{display:none}.day{margin-bottom:26px}.day h2{font-size:20px}.day h2 span{display:inline}.two{grid-template-columns:1fr 1fr;gap:10px}
+.in{display:block}.strip,.see{max-height:none}video{height:62dvh}.tx{padding:18px 16px}dialog{border-radius:0;height:100dvh;width:100%}.go{position:sticky;bottom:0;background:var(--bg);padding-block:10px}}
+@media(prefers-reduced-motion:no-preference){.strip{scroll-behavior:smooth}}
+.lock{max-width:420px;margin:0 auto;padding:18vh 20px 40px}.lock h1{margin:0 0 8px}.lock form{display:grid;gap:14px;margin-top:22px}.lock label{font-weight:650;display:grid;gap:6px}.lock input[type=text]{font:inherit;font-size:22px;letter-spacing:.06em;text-transform:uppercase;min-height:54px;width:100%;box-sizing:border-box;padding:0 14px;border:2px solid var(--soft);border-radius:12px;background:var(--bg);color:var(--ink)}.lock .rem{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:400}.lock .rem input{width:22px;height:22px}.lock button{justify-content:center;text-align:center;font:inherit;font-weight:700;min-height:54px;border:0;border-radius:12px;background:var(--act);color:var(--on);cursor:pointer}.lock :focus-visible{outline:3px solid var(--act);outline-offset:2px}.lock .no{color:var(--red);font-weight:650;margin:0}
+</style></head><body>
+<section class="lock" id="lock" hidden><h1>REMAX Premier posts</h1><p>Enter the access code to see the month.</p><form id="lf"><label>Access code<input type="text" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label><label class="rem"><input type="checkbox" id="rem">Remember on this device</label><p class="no" id="no" role="alert" hidden></p><button id="go">Open</button></form></section><div id="app" hidden>
+<header><div class="w"><h1>Company page, January 2027</h1><p id="sum">Three posts a week for the REMAX Premier page. Tap any post to watch it, swipe it and read the caption.</p><p class="sw"><a href="../">See the agents’ posts</a></p><nav aria-label="Views"><a href="#calendar">Calendar</a><a href="#profile">Profile</a><a href="../admin/">Agents</a></nav></div></header>
+<main class="w"><div class="f" id="filter" role="group" aria-label="Show"></div><section id="cal"></section>
+<section id="pro" hidden><div class="me"><span aria-hidden="true">A</span><div><h2>Your agent</h2><p>How the month looks on an agent’s profile when every post is approved. Newest first.</p></div></div><div class="grid" id="grid"></div></section></main>
+<dialog id="dlg" aria-labelledby="ti"><div class="in"><div class="see" id="see"></div><div class="tx"><h2 id="ti"></h2><p class="note" id="note" hidden></p><p class="cap" id="cap"></p><p class="src" id="src" hidden></p><button class="main" id="copy">Copy caption</button><div class="go"><button id="prev">Previous</button><button id="next">Next</button><button id="close">Close</button></div></div></div></dialog>
+</div><script>{
+const LOCK={"salt": "fatBwX3HEQbrM8YvnjmlmQ==", "n": 600000};
+const $=i=>document.getElementById(i),NAME={single:'Photo',carousel:'Carousel',reel:'Reel'},el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const when=(d,o)=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',...o});
+const SHOW=[['all','All'],['reel','Reels'],['carousel','Carousels'],['single','Photos'],['developer','Developers']];
+let posts=[],show='all',at=0,list=[];
+const card=p=>{const b=el('button','p'),i=el('span','th'),k=posts.indexOf(p),rows=Math.ceil(posts.length/8);i.style.backgroundPosition=`${k%8/7*100}% ${rows>1?Math.floor(k/8)/(rows-1)*100:0}%`;i.style.backgroundSize=`800% ${rows*100}%`;b.setAttribute('aria-label',`${NAME[p.format]}, ${when(p.date,{day:'numeric',month:'long'})} at ${p.time}: ${p.title}`);b.dataset.f=NAME[p.format];b.append(i,el('b','',NAME[p.format]+' · '+p.time),el('i','',p.title));b.onclick=()=>open(p);return b};
+function draw(){list=posts.filter(p=>show==='all'||p.format===show||(show==='developer'&&p.developer));
+ const c=$('cal');c.replaceChildren(...['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>el('div','dow',d)));
+ const first=posts[0].date,m=first.slice(0,7),lead=(new Date(m+'-01T12:00:00Z').getUTCDay()+6)%7;for(let i=0;i<lead;i++)c.append(el('div','gap'));
+ for(let i=1;i<=new Date(Date.UTC(+m.slice(0,4),+m.slice(5),0)).getUTCDate();i++){const d=m+'-'+String(i).padStart(2,'0');const t=list.filter(p=>p.date===d),x=el('div',t.length?'day':'day gap'),h=el('h2'),wd=el('span','',when(d,{weekday:'long'})+' '),w=el('span','',when(d,{month:'long'}));h.append(wd,+d.slice(8)+' ',w);x.append(h);const two=el('div','two');two.append(...t.map(card));x.append(two);c.append(x)}
+ $('grid').replaceChildren(...[...list].reverse().map(card));
+ $('filter').replaceChildren(...SHOW.filter(([k])=>k==='all'||posts.some(p=>p.format===k||(k==='developer'&&p.developer))).map(([k,n])=>{const q=posts.filter(p=>k==='all'||p.format===k||(k==='developer'&&p.developer)).length,b=el('button','',n+' '+q);b.id='f-'+k;b.setAttribute('aria-pressed',k===show);b.onclick=()=>{show=k;draw();$('f-'+k).focus()};return b}))}
+function open(p){at=list.indexOf(p);const s=$('see');s.replaceChildren();
+ if(p.format==='reel'){const v=el('video');v.controls=v.playsInline=v.loop=true;s.append(v);media(p.file).then(u=>{v.src=u;v.play().catch(()=>{})},oops)}
+ else{const r=el('div','strip');for(let i=0;i<p.slides;i++){const g=el('div');g.setAttribute('role','img');g.setAttribute('aria-label',p.slides>1?`${p.title}, slide ${i+1}`:p.title);r.append(g)};s.append(r);media(p.file).then(u=>[...r.children].forEach((g,i)=>{g.style.background=`url(${u}) ${p.slides>1?i/(p.slides-1)*100:0}% 0/${p.slides*100}% 100%`}),oops);
+  if(p.slides>1){r.tabIndex=0;const n=el('div','n'),mk=(c,l,d,path)=>{const b=el('button','ar '+c);b.setAttribute('aria-label',l);b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="${path}"/></svg>`;b.onclick=()=>r.scrollBy({left:d*r.clientWidth});return b},L=mk('l','Previous slide',-1,'M15 4l-8 8 8 8'),R=mk('r','Next slide',1,'M9 4l8 8-8 8'),up=()=>{const i=Math.round(r.scrollLeft/r.clientWidth)||0;n.textContent=`${i+1} / ${p.slides}`;L.disabled=!i;R.disabled=i===p.slides-1};r.onscroll=up;s.append(n,L,R);n.textContent=`1 / ${p.slides}`;L.disabled=true}}
+ $('ti').textContent=`${when(p.date,{weekday:'long',day:'numeric',month:'long'})}, ${p.time} · ${NAME[p.format]}`;$('cap').textContent=p.caption;$('note').hidden=!p.check;$('note').textContent='Before sending: '+p.check;
+ const q=$('src');q.hidden=!p.sources.length;q.replaceChildren('Facts from: ');p.sources.forEach((x,i)=>{const [n,u]=x.split(/: (?=https:)/),a=el('a','',n);a.href=u;a.target='_blank';a.rel='noopener';q.append(i?', ':'',a)});
+ $('prev').disabled=!at;$('next').disabled=at===list.length-1;$('copy').textContent='Copy caption';if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+$('prev').onclick=()=>open(list[at-1]);$('next').onclick=()=>open(list[at+1]);$('close').onclick=()=>$('dlg').close();
+$('dlg').onclose=()=>$('see').replaceChildren();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('copy').onclick=()=>navigator.clipboard.writeText(list[at].caption).then(()=>$('copy').textContent='Copied',()=>$('copy').textContent='Could not copy. Select the text instead.');
+const view=()=>{const p=location.hash==='#profile';$('pro').hidden=!p;$('cal').hidden=p;document.querySelectorAll('nav a[href^="#"]').forEach(a=>(a.hash==='#profile')===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+addEventListener('hashchange',view);view();
+/* With a lock, every file is encrypted (AES-GCM) and the key comes from the access code, so the files are unreadable without it. */
+const oops=()=>{$('cap').textContent='This post did not load. Please refresh the page.'},raw=f=>fetch(f).then(r=>{if(!r.ok)throw Error(f);return r.arrayBuffer()}),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),seen={};let key=null;
+const read=async f=>{const b=await raw(f);return key?crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12)):b};
+const media=f=>key?seen[f]||(seen[f]=read(f).then(b=>URL.createObjectURL(new Blob([b],{type:f.endsWith('v.bin')?'video/mp4':'image/jpeg'})),e=>{delete seen[f];throw e})):Promise.resolve(f);
+const load=async()=>{const d=JSON.parse(new TextDecoder().decode(await read(LOCK?'posts.bin':'posts.json'))),t=await media(LOCK?'thumbs.bin':'m/thumbs.jpg');document.documentElement.style.setProperty('--thumbs',`url(${new URL(t,location.href)})`);posts=d;$('app').hidden=false;$('lock').hidden=true;draw()};
+const use=k=>crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']).then(k=>{key=k});
+const store={get:()=>{try{return sessionStorage.getItem('k')||localStorage.getItem('k')}catch(e){}},set:(v,keep)=>{try{sessionStorage.setItem('k',v);if(keep)localStorage.setItem('k',v)}catch(e){}}};
+const ask=()=>{$('lock').hidden=false;$('code').focus()};
+$('lf').onsubmit=async e=>{e.preventDefault();const say=t=>{$('no').textContent=t;$('no').hidden=!t};say('');$('go').disabled=true;$('go').textContent='Opening…';
+ try{const c=$('code').value.toUpperCase().replace(/[^A-Z0-9]/g,''),b=await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveBits']),k=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64(LOCK.salt),iterations:LOCK.n},b,256));
+  await use(k);await load();$('code').value='';store.set(btoa(String.fromCharCode(...k)),$('rem').checked)}
+ catch(x){key=null;say(x.name==='OperationError'?'That code is not right. Please try again.':'The page did not load. Please check your internet and try again.')}
+ $('go').disabled=false;$('go').textContent='Open'};
+if(!LOCK)load().catch(()=>{$('app').hidden=false;$('sum').textContent='The posts did not load. Please refresh the page.'});
+else{const k=store.get();if(k)use(b64(k)).then(load).catch(()=>{key=null;ask()});else ask()}
+}</script></body></html>

@@ -15,6 +15,7 @@ header{background:#0043ff;color:#fff;padding:28px 0 0}
 h1{font-size:clamp(32px,6vw,52px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:0}
 header p{margin:10px 0 20px;max-width:60ch}
 nav{display:flex;gap:6px}
+.sw{margin:0 0 16px}.sw a{color:#fff;font-weight:700;text-underline-offset:4px;display:inline-block;padding:8px 0}
 nav a{color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;min-height:48px;border-radius:12px 12px 0 0}
 nav a[aria-current]{background:var(--bg);color:var(--ink)}
 .f{display:flex;flex-wrap:wrap;gap:8px;padding-block:20px}
@@ -60,7 +61,7 @@ video{display:block;width:100%;height:min(782px,86dvh);background:#000e35}
 .lock{max-width:420px;margin:0 auto;padding:18vh 20px 40px}.lock h1{margin:0 0 8px}.lock form{display:grid;gap:14px;margin-top:22px}.lock label{font-weight:650;display:grid;gap:6px}.lock input[type=text]{font:inherit;font-size:22px;letter-spacing:.06em;text-transform:uppercase;min-height:54px;width:100%;box-sizing:border-box;padding:0 14px;border:2px solid var(--soft);border-radius:12px;background:var(--bg);color:var(--ink)}.lock .rem{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:400}.lock .rem input{width:22px;height:22px}.lock button{justify-content:center;text-align:center;font:inherit;font-weight:700;min-height:54px;border:0;border-radius:12px;background:var(--act);color:var(--on);cursor:pointer}.lock :focus-visible{outline:3px solid var(--act);outline-offset:2px}.lock .no{color:var(--red);font-weight:650;margin:0}
 </style></head><body>
 <section class="lock" id="lock" hidden><h1>REMAX Premier posts</h1><p>Enter the access code to see the month.</p><form id="lf"><label>Access code<input type="text" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label><label class="rem"><input type="checkbox" id="rem">Remember on this device</label><p class="no" id="no" role="alert" hidden></p><button id="go">Open</button></form></section><div id="app" hidden>
-<header><div class="w"><h1>January 2027</h1><p id="sum">Two posts for every day. Tap any post to watch it, swipe it and read the caption.</p><nav aria-label="Views"><a href="#calendar">Calendar</a><a href="#profile">Profile</a><a href="admin/">Agents</a></nav></div></header>
+<header><div class="w"><h1>January 2027</h1><p id="sum">Two posts for every day. Tap any post to watch it, swipe it and read the caption.</p><p class="sw"><a href="company/">See the company page posts</a></p><nav aria-label="Views"><a href="#calendar">Calendar</a><a href="#profile">Profile</a><a href="admin/">Agents</a></nav></div></header>
 <main class="w"><div class="f" id="filter" role="group" aria-label="Show"></div><section id="cal"></section>
 <section id="pro" hidden><div class="me"><span aria-hidden="true">A</span><div><h2>Your agent</h2><p>How the month looks on an agent’s profile when every post is approved. Newest first.</p></div></div><div class="grid" id="grid"></div></section></main>
 <dialog id="dlg" aria-labelledby="ti"><div class="in"><div class="see" id="see"></div><div class="tx"><h2 id="ti"></h2><p class="note" id="note" hidden></p><p class="cap" id="cap"></p><p class="src" id="src" hidden></p><button class="main" id="copy">Copy caption</button><div class="go"><button id="prev">Previous</button><button id="next">Next</button><button id="close">Close</button></div></div></div></dialog>
@@ -74,9 +75,9 @@ const card=p=>{const b=el('button','p'),i=el('span','th'),k=posts.indexOf(p),row
 function draw(){list=posts.filter(p=>show==='all'||p.format===show||(show==='developer'&&p.developer));
  const c=$('cal');c.replaceChildren(...['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>el('div','dow',d)));
  const first=posts[0].date,m=first.slice(0,7),lead=(new Date(m+'-01T12:00:00Z').getUTCDay()+6)%7;for(let i=0;i<lead;i++)c.append(el('div','gap'));
- for(const d of new Set(posts.map(p=>p.date))){const t=list.filter(p=>p.date===d),x=el('div',t.length?'day':'day gap'),h=el('h2'),wd=el('span','',when(d,{weekday:'long'})+' '),w=el('span','',when(d,{month:'long'}));h.append(wd,+d.slice(8)+' ',w);x.append(h);const two=el('div','two');two.append(...t.map(card));x.append(two);c.append(x)}
+ for(let i=1;i<=new Date(Date.UTC(+m.slice(0,4),+m.slice(5),0)).getUTCDate();i++){const d=m+'-'+String(i).padStart(2,'0');const t=list.filter(p=>p.date===d),x=el('div',t.length?'day':'day gap'),h=el('h2'),wd=el('span','',when(d,{weekday:'long'})+' '),w=el('span','',when(d,{month:'long'}));h.append(wd,+d.slice(8)+' ',w);x.append(h);const two=el('div','two');two.append(...t.map(card));x.append(two);c.append(x)}
  $('grid').replaceChildren(...[...list].reverse().map(card));
- $('filter').replaceChildren(...SHOW.map(([k,n])=>{const q=posts.filter(p=>k==='all'||p.format===k||(k==='developer'&&p.developer)).length,b=el('button','',n+' '+q);b.id='f-'+k;b.setAttribute('aria-pressed',k===show);b.onclick=()=>{show=k;draw();$('f-'+k).focus()};return b}))}
+ $('filter').replaceChildren(...SHOW.filter(([k])=>k==='all'||posts.some(p=>p.format===k||(k==='developer'&&p.developer))).map(([k,n])=>{const q=posts.filter(p=>k==='all'||p.format===k||(k==='developer'&&p.developer)).length,b=el('button','',n+' '+q);b.id='f-'+k;b.setAttribute('aria-pressed',k===show);b.onclick=()=>{show=k;draw();$('f-'+k).focus()};return b}))}
 function open(p){at=list.indexOf(p);const s=$('see');s.replaceChildren();
  if(p.format==='reel'){const v=el('video');v.controls=v.playsInline=v.loop=true;s.append(v);media(p.file).then(u=>{v.src=u;v.play().catch(()=>{})},oops)}
  else{const r=el('div','strip');for(let i=0;i<p.slides;i++){const g=el('div');g.setAttribute('role','img');g.setAttribute('aria-label',p.slides>1?`${p.title}, slide ${i+1}`:p.title);r.append(g)};s.append(r);media(p.file).then(u=>[...r.children].forEach((g,i)=>{g.style.background=`url(${u}) ${p.slides>1?i/(p.slides-1)*100:0}% 0/${p.slides*100}% 100%`}),oops);
@@ -95,11 +96,11 @@ const read=async f=>{const b=await raw(f);return key?crypto.subtle.decrypt({name
 const media=f=>key?seen[f]||(seen[f]=read(f).then(b=>URL.createObjectURL(new Blob([b],{type:f.endsWith('v.bin')?'video/mp4':'image/jpeg'})),e=>{delete seen[f];throw e})):Promise.resolve(f);
 const load=async()=>{const d=JSON.parse(new TextDecoder().decode(await read(LOCK?'posts.bin':'posts.json'))),t=await media(LOCK?'thumbs.bin':'m/thumbs.jpg');document.documentElement.style.setProperty('--thumbs',`url(${new URL(t,location.href)})`);posts=d;$('app').hidden=false;$('lock').hidden=true;draw()};
 const use=k=>crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']).then(k=>{key=k});
-const store={get:()=>{try{return localStorage.getItem('k')}catch(e){}},set:v=>{try{v?localStorage.setItem('k',v):localStorage.removeItem('k')}catch(e){}}};
+const store={get:()=>{try{return sessionStorage.getItem('k')||localStorage.getItem('k')}catch(e){}},set:(v,keep)=>{try{sessionStorage.setItem('k',v);if(keep)localStorage.setItem('k',v)}catch(e){}}};
 const ask=()=>{$('lock').hidden=false;$('code').focus()};
 $('lf').onsubmit=async e=>{e.preventDefault();const say=t=>{$('no').textContent=t;$('no').hidden=!t};say('');$('go').disabled=true;$('go').textContent='Opening…';
  try{const c=$('code').value.toUpperCase().replace(/[^A-Z0-9]/g,''),b=await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveBits']),k=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64(LOCK.salt),iterations:LOCK.n},b,256));
-  await use(k);await load();$('code').value='';if($('rem').checked)store.set(btoa(String.fromCharCode(...k)))}
+  await use(k);await load();$('code').value='';store.set(btoa(String.fromCharCode(...k)),$('rem').checked)}
  catch(x){key=null;say(x.name==='OperationError'?'That code is not right. Please try again.':'The page did not load. Please check your internet and try again.')}
  $('go').disabled=false;$('go').textContent='Open'};
 if(!LOCK)load().catch(()=>{$('app').hidden=false;$('sum').textContent='The posts did not load. Please refresh the page.'});
