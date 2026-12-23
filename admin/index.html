@@ -2,11 +2,13 @@
 <html lang="en"><head><meta charset="utf-8"><title>REMAX Premier admin</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>:root{color-scheme:light}body{margin:0;font:18px/1.5 system-ui,sans-serif;color:#000e35;background:#fff}main{max-width:440px;margin:0 auto;padding:14vh 20px 40px}h1{font-size:32px;line-height:1.15;margin:0 0 10px}ol{padding-left:24px}li{margin:6px 0}form{display:grid;gap:14px;margin-top:20px}label{display:grid;gap:6px;font-weight:650}input{font:inherit;min-height:52px;padding:0 14px;border:2px solid #4b5570;border-radius:12px;width:100%;box-sizing:border-box}button{font:inherit;font-weight:700;min-height:54px;border:0;border-radius:12px;background:#0043ff;color:#fff;cursor:pointer}:focus-visible{outline:3px solid #0043ff;outline-offset:2px}#no{color:#c40d00;font-weight:650;margin:0}small{color:#4b5570}</style></head><body>
 <main id="set" hidden><h1>Connect this device</h1><p>You do this once. After that, this short address opens your admin page.</p>
-<ol><li>Open the link in your email “Your post calendar”.</li><li>Copy the address at the top of that page.</li><li>Paste it here.</li></ol>
-<form id="f"><label>Your private link<input id="u" type="password" autocomplete="off" required></label><p id="no" role="alert" hidden>That is not the private link. Please copy the whole address from the page the email opens.</p><button>Connect</button><small>It is saved only in this browser, never on the website. Use this only on your own device.</small></form></main>
+<ol><li>Open the email “Your post calendar”.</li><li>Right-click <b>Open my calendar</b> (on a phone, press and hold) and choose <b>Copy link</b>.</li><li>Paste it here.</li></ol>
+<form id="f"><label>Your private link<input id="u" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/…" required></label><p id="no" role="alert" hidden>That is not the full private link. In the email, right-click “Open my calendar” (on a phone, press and hold), choose Copy link, and paste it here.</p><button>Connect</button><small>It is saved only in this browser, never on the website. Use this only on your own device.</small></form></main>
 <script>{
-const $=i=>document.getElementById(i),OK=/^https:\/\/script\.google\.com\/(?:a\/[\w.-]+\/)?macros\/s\/[\w-]+\/exec\?m=[0-9a-f]{64}$/;
+const $=i=>document.getElementById(i),OK=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec\?m=[0-9a-f]{64}$/;
+/* Google changes the address a little (several accounts, email redirects), so take only the two parts that matter. */
+const clean=t=>{for(let i=0;i<3;i++)try{t=decodeURIComponent(t)}catch(e){break}const id=t.match(/script\.google\.com\/\S*?\/s\/([\w-]{20,})\/(?:exec|dev)/),k=t.match(/[?&]m=([0-9a-f]{64})(?![0-9a-f])/i);return id&&k?`https://script.google.com/macros/s/${id[1]}/exec?m=${k[1].toLowerCase()}`:''};
 const get=()=>{try{return localStorage.getItem('admin')||''}catch(e){return ''}},go=u=>location.replace(u);
 const saved=get();if(OK.test(saved)&&location.hash!=='#change')go(saved);else{$('set').hidden=false;$('u').focus()}
-$('f').onsubmit=e=>{e.preventDefault();const u=$('u').value.trim();if(!OK.test(u)){$('no').hidden=false;return}try{localStorage.setItem('admin',u)}catch(x){}go(u)};
+$('f').onsubmit=e=>{e.preventDefault();const u=clean($('u').value);if(!u){$('no').hidden=false;return}try{localStorage.setItem('admin',u)}catch(x){}go(u)};
 }</script></body></html>
